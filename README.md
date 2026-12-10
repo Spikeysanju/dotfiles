@@ -12,12 +12,10 @@ dotfiles/
 ├── Brewfile            # Homebrew packages + apps for a new machine
 ├── install.sh          # Quick setup script (brew bundle + symlinks)
 ├── git/
-│   ├── .gitconfig          # Main git config (work identity as default)
-│   └── .gitconfig-personal # Personal identity override for ~/me/
+│   └── .gitconfig      # Git config (personal identity)
 ├── ssh/
 │   ├── config          # SSH host aliases (github, oracle, etc.)
-│   ├── github-personal # Personal GitHub SSH key (gitignored)
-│   ├── github-work     # Work GitHub SSH key (gitignored)
+│   ├── github          # Personal GitHub SSH key (gitignored)
 │   ├── oracle          # Oracle server private key (gitignored)
 │   └── oracle.pub      # Oracle server public key
 └── zsh/
@@ -106,31 +104,21 @@ The `ssh/` folder manages SSH keys and config. The install script handles everyt
 - Copies private keys to `~/.ssh/` with correct permissions (600)
 - Private keys are gitignored — only the config and public keys are tracked
 
-### Multiple GitHub Accounts
+### GitHub
 
-Supports personal and work GitHub accounts via separate SSH keys:
+- `github.com` → personal account (`~/.ssh/github`)
+- Git identity: `sanju@thisux.com`
 
-- `github.com` → personal account (default)
-- `github-work` → work account
-
-Clone using aliases:
+Clone with:
 ```bash
-gcl user/repo.git          # personal
-gcw org/repo.git ~/agi/repo  # work
+gcl user/repo.git
 ```
-
-Git identity auto-switches based on directory:
-- Default (everywhere including `~/agi/`): `sanju@theagi.company` (work)
-- Repos under `~/me/`: `sanju@thisux.com` (personal)
-
-This is handled via `includeIf` in `~/.gitconfig` → `~/.gitconfig-personal`.
 
 **Setup on a new machine:**
 ```bash
-ssh-keygen -t ed25519 -C "personal@email.com" -f ~/.ssh/github-personal
-ssh-keygen -t ed25519 -C "work@email.com" -f ~/.ssh/github-work
+ssh-keygen -t ed25519 -C "personal@email.com" -f ~/.ssh/github
 ```
-Then add each public key to the respective GitHub account.
+Then add the public key to GitHub.
 
 ### Servers
 

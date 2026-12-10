@@ -7,7 +7,7 @@ Personal dotfiles repo for zsh, ssh, and dev tooling on macOS.
 - `.zshrc` — entry point, sources all modules from `zsh/`
 - `zsh/` — modular config: aliases, exports, functions, plugins, prompt, completions
 - `ssh/` — SSH config and keys (private keys gitignored)
-- `git/` — Git config with multi-account identity switching
+- `git/` — Git config (personal identity)
 - `install.sh` — automated setup script for new machines (runs brew bundle)
 - `Brewfile` — Homebrew packages/apps installed on setup
 - `.zsh_secrets` — API keys (gitignored)
@@ -28,12 +28,10 @@ Personal dotfiles repo for zsh, ssh, and dev tooling on macOS.
 - Taps needed: `android/tap`, `nikitabobko/tap`
 - Intentionally excluded: `android-studio`, `rclone`, `node`
 
-## Multi GitHub Account Setup
+## GitHub Setup
 
-- SSH config uses host aliases: `github.com` (personal) and `github-work` (work)
-- `~/.gitconfig` has `includeIf` for `~/me/` directory to auto-switch to personal identity
-- Default git identity is work (`sanju@theagi.company`), personal (`sanju@thisux.com`) activates in `~/me/`
-- Clone aliases: `gcl` (personal), `gcw` (work)
+- Single personal account: SSH host `github.com` → `~/.ssh/github`
+- Git identity is `sanju@thisux.com`; clone alias `gcl`
 
 ## Git Preferences
 

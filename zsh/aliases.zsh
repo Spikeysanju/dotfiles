@@ -7,7 +7,6 @@ alias gs='git status'
 alias gb='git branch'
 alias gp='git pull'
 function gcl() { git clone "git@github.com:${1%.git}.git" $2; }                          # gcl Spikeysanju/repo
-function gcw() { git clone "git@github-work:${1%.git}.git" ~/agi/$(basename "${1%.git}"); } # gcw agi-inc/repo
 
 # --- DOCKER
 alias dd='docker-compose down -v'
@@ -34,7 +33,6 @@ alias d24='cd ~/Downloads/THISUX/2024/dun'
 
 # work shortcuts
 alias me='cd ~/me'
-alias agi='cd ~/agi'
 alias products='cd ~/thisux/1-work/products'
 
 # --- VS CODE / CURSOR
@@ -49,6 +47,7 @@ alias lsd="ls -lF -G | grep --color=never '^d'"
 
 # --- SSH
 alias sso='ssh oracle'
+alias ssm='gcloud compute ssh sanju-machine --zone=asia-south1-b'
 
 # --- NETWORK
 alias myip='curl ipinfo.io/ip'

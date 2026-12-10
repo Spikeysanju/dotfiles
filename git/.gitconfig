@@ -1,12 +1,6 @@
 [user]
-	email = sanju@theagi.company
+	email = sanju@thisux.com
 	name = Sanju Sivalingam
-
-[includeIf "gitdir:~/me/"]
-	path = ~/.gitconfig-personal
-
-[url "git@github-work:agi-inc/"]
-	insteadOf = git@github.com:agi-inc/
 
 [credential "https://github.com"]
 	helper =

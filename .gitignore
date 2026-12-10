@@ -3,8 +3,7 @@
 
 # SSH private keys (NEVER commit these)
 ssh/oracle
-ssh/github-personal
-ssh/github-work
+ssh/github
 ssh/*.key
 ssh/id_*
 !ssh/*.pub

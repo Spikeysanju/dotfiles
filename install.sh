@@ -93,7 +93,7 @@ chmod 600 "$HOME/.ssh/config"
 echo "✓ Linked SSH config"
 
 # Copy SSH keys (copy, not symlink, for stricter permission control)
-for key in oracle github-personal github-work; do
+for key in oracle github; do
   if [ -f "$DOTFILES_DIR/ssh/$key" ]; then
     cp "$DOTFILES_DIR/ssh/$key" "$HOME/.ssh/$key"
     chmod 600 "$HOME/.ssh/$key"
@@ -118,9 +118,6 @@ fi
 ln -sf "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
 echo "✓ Linked .gitconfig"
 
-ln -sf "$DOTFILES_DIR/git/.gitconfig-personal" "$HOME/.gitconfig-personal"
-echo "✓ Linked .gitconfig-personal"
-
 echo ""
 echo "Installation complete!"
 echo ""
@@ -128,9 +125,8 @@ echo "Next steps:"
 echo "1. Add your API keys to $DOTFILES_DIR/.zsh_secrets"
 echo "2. Run: source ~/.zshrc"
 echo "3. Generate GitHub SSH keys (if needed):"
-echo "   ssh-keygen -t ed25519 -C 'spikeysanju98@gmail.com' -f ~/.ssh/github-personal"
-echo "   ssh-keygen -t ed25519 -C 'sanju@theagi.company' -f ~/.ssh/github-work"
-echo "4. Add public keys to each GitHub account"
-echo "5. Test: ssh -T git@github.com && ssh -T git@github-work"
+echo "   ssh-keygen -t ed25519 -C 'spikeysanju98@gmail.com' -f ~/.ssh/github"
+echo "4. Add the public key to your GitHub account"
+echo "5. Test: ssh -T git@github.com"
 echo "6. Android: android info && android sdk list"
 echo ""
