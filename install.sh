@@ -46,6 +46,27 @@ fi
 brew bundle --file="$DOTFILES_DIR/Brewfile"
 echo "✓ Brew packages installed"
 
+# --- disktree (not on Homebrew) — latest GitHub release, checksum-verified ---
+if [[ "$(uname -s)" == "Darwin" ]] && [[ ! -d /Applications/disktree.app ]]; then
+  echo ""
+  echo "Installing disktree..."
+  DT_ARCH="$([[ "$(uname -m)" == "arm64" ]] && echo aarch64 || echo x86_64)"
+  DT_TAG="$(curl -fsSL https://api.github.com/repos/tobi/disktree/releases/latest | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')"
+  DT_ZIP="disktree-${DT_TAG#v}-${DT_ARCH}-macos.zip"
+  DT_TMP="$(mktemp -d)"
+  if curl -fsSL -o "$DT_TMP/$DT_ZIP" "https://github.com/tobi/disktree/releases/download/$DT_TAG/$DT_ZIP" &&
+     curl -fsSL -o "$DT_TMP/$DT_ZIP.sha256" "https://github.com/tobi/disktree/releases/download/$DT_TAG/$DT_ZIP.sha256" &&
+     (cd "$DT_TMP" && shasum -a 256 -c "$DT_ZIP.sha256" >/dev/null) &&
+     ditto -x -k "$DT_TMP/$DT_ZIP" "$DT_TMP/out"; then
+    mv "$DT_TMP/out/disktree.app" /Applications/
+    xattr -dr com.apple.quarantine /Applications/disktree.app 2>/dev/null || true
+    echo "✓ disktree $DT_TAG installed"
+  else
+    echo "✗ disktree install failed (download or checksum)"
+  fi
+  rm -rf "$DT_TMP"
+fi
+
 # --- Android CLI post-setup ---
 if command -v android >/dev/null 2>&1; then
   echo ""
