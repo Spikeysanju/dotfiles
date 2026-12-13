@@ -13,6 +13,7 @@ brew "cloudflared"
 brew "ffmpeg"
 brew "gh"
 brew "git-lfs"
+brew "helix"                # terminal editor ($EDITOR=hx)
 brew "powerlevel10k"
 brew "railway"
 brew "rust"
